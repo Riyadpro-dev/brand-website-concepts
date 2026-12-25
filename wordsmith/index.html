@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WordSmith — Smart Mobility Concept</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--red:#e10600;--red2:#ff2a1f;--black:#070707;--panel:#111113;--line:rgba(255,255,255,.14);--mut:#b8b8bc}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--black);color:#fff;overflow-x:hidden;line-height:1.6}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+  /* header */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,7,7,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.5px}
+  .mark{width:40px;height:40px;border:2px solid var(--red);border-radius:11px;display:grid;place-items:center;color:var(--red2);font-size:19px;font-weight:900;transform:rotate(-4deg)}
+  .logo span{color:var(--red2)}
+  nav.links{display:flex;gap:34px;color:var(--mut);font-size:15px}
+  nav.links a:hover{color:#fff}
+  .btn{display:inline-block;padding:13px 28px;border-radius:999px;background:linear-gradient(135deg,var(--red2),#a30400);color:#fff;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:.25s;box-shadow:0 10px 30px rgba(225,6,0,.35)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.4);box-shadow:none}
+  /* hero */
+  .hero{position:relative;padding:170px 0 110px;overflow:hidden;background:
+    radial-gradient(900px 500px at 85% 20%,rgba(225,6,0,.35),transparent 60%),
+    radial-gradient(700px 420px at 0% 90%,rgba(225,6,0,.18),transparent 60%),
+    linear-gradient(160deg,#141416,#070707 55%)}
+  .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.035) 90px 91px);pointer-events:none}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;color:#ffb3ad;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;border:1px solid rgba(255,42,31,.45);padding:8px 16px;border-radius:999px;margin-bottom:26px}
+  .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red2)}
+  h1{font-size:clamp(44px,6.4vw,84px);line-height:1.02;font-weight:900;letter-spacing:-1.5px}
+  h1 em{font-style:normal;color:transparent;background:linear-gradient(92deg,#ff5a4d,var(--red));-webkit-background-clip:text;background-clip:text}
+  .lead{color:var(--mut);font-size:clamp(16px,1.6vw,19px);max-width:540px;margin:26px 0 36px}
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap}
+  /* CSS car scene */
+  .scene{position:relative;min-height:420px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#1c1c20,#0a0a0b 70%)}
+  .scene::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 260px at 70% 30%,rgba(255,42,31,.4),transparent 65%)}
+  .road{position:absolute;left:0;right:0;bottom:64px;height:2px;background:linear-gradient(90deg,transparent,var(--red2),transparent)}
+  .road::after{content:"";position:absolute;left:0;right:0;top:26px;height:6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 46px,transparent 46px 92px)}
+  .car{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);width:min(460px,84%);height:150px}
+  .car .body{position:absolute;bottom:26px;left:0;right:0;height:64px;border-radius:70px 90px 26px 26px;background:linear-gradient(180deg,#ff4a3d,#b00500 70%);box-shadow:0 24px 50px rgba(225,6,0,.45)}
+  .car .cabin{position:absolute;bottom:78px;left:19%;width:56%;height:62px;border-radius:60px 80px 8px 8px;background:linear-gradient(180deg,#3a3f4a,#14161c)}
+  .car .light{position:absolute;bottom:58px;right:6px;width:44px;height:12px;border-radius:8px;background:#ffd9d4;box-shadow:0 0 26px 8px rgba(255,120,100,.8)}
+  .wheel{position:absolute;bottom:0;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,#cfd2d8 0 26%,#26282e 27% 62%,#0c0c0e 63%);border:3px solid #3c3f47}
+  .wheel.a{left:12%}.wheel.b{right:12%}
+  .chip{position:absolute;padding:10px 16px;border-radius:14px;background:rgba(20,20,24,.85);border:1px solid var(--line);font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+  .chip small{display:block;color:var(--mut);font-weight:400}
+  .chip.c1{top:26px;left:26px}.chip.c2{top:26px;right:26px;text-align:right}
+  /* sections */
+  section{padding:100px 0}
+  .kicker{color:var(--red2);font-weight:800;letter-spacing:3px;font-size:13px;text-transform:uppercase;margin-bottom:14px}
+  h2{font-size:clamp(32px,4.4vw,52px);font-weight:900;letter-spacing:-1px;line-height:1.1;max-width:720px}
+  .sub{color:var(--mut);max-width:620px;margin-top:16px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+  .card{background:linear-gradient(180deg,#151517,#0e0e10);border:1px solid var(--line);border-radius:22px;padding:34px 30px;transition:.3s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;top:0;left:0;width:64px;height:4px;background:var(--red)}
+  .card:hover{transform:translateY(-6px);border-color:rgba(255,42,31,.55)}
+  .icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:rgba(225,6,0,.14);margin-bottom:22px}
+  .card h3{font-size:21px;margin-bottom:10px}
+  .card p{color:var(--mut);font-size:15px}
+  /* showcase */
+  .show{background:linear-gradient(180deg,#0b0b0d,#070707)}
+  .show-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;margin-top:52px}
+  .panel{border-radius:26px;border:1px solid var(--line);overflow:hidden;position:relative;min-height:340px;padding:38px;display:flex;flex-direction:column;justify-content:flex-end}
+  .panel.big{background:radial-gradient(600px 340px at 80% 0%,rgba(255,42,31,.5),transparent 60%),linear-gradient(150deg,#232327,#0c0c0e)}
+  .panel.small{background:repeating-linear-gradient(-45deg,#161618 0 18px,#101012 18px 36px)}
+  .panel h3{font-size:28px;font-weight:800;max-width:420px}
+  .panel p{color:var(--mut);max-width:440px;margin-top:8px;font-size:15px}
+  .tag{align-self:flex-start;background:var(--red);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:auto}
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:22px}
+  .mini{border:1px solid var(--line);border-radius:18px;padding:24px;background:#101012}
+  .mini b{display:block;font-size:16px;margin-bottom:6px}
+  .mini span{color:var(--mut);font-size:14px}
+  /* form */
+  .form-box{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;background:linear-gradient(140deg,#17171a,#0c0c0e);border:1px solid var(--line);border-radius:30px;padding:56px}
+  form{display:grid;gap:16px}
+  label{font-size:14px;font-weight:600;color:var(--mut)}
+  input,select,textarea{width:100%;margin-top:7px;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#0a0a0c;color:#fff;font:inherit;font-size:15px}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--red);border-color:transparent}
+  .note{font-size:13px;color:#8b8b90}
+  footer{border-top:1px solid var(--line);padding:44px 0;color:var(--mut);font-size:14px}
+  .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  @media(max-width:900px){
+    nav.links{display:none}
+    .hero{padding:140px 0 80px}
+    .hero-grid,.show-grid,.form-box{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .strip{grid-template-columns:1fr 1fr}
+    .form-box{padding:36px 26px}
+    section{padding:72px 0}
+  }
+  @media(max-width:560px){
+    .grid,.strip{grid-template-columns:1fr}
+    .scene{min-height:340px}
+    .chip.c2{display:none}
+    .btn{padding:13px 22px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="mark">W</span>Word<span>Smith</span></a>
+    <nav class="links">
+      <a href="#features">Features</a><a href="#showcase">Showcase</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Book a Test Drive</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Smart Mobility Concept</span>
+      <h1>The Future of <em>Driving</em> Starts Here.</h1>
+      <p class="lead">WordSmith imagines an electric driving experience that feels effortless — quiet power, intelligent assistance, and a cabin designed around you. This is a design concept, created to show what the journey could feel like.</p>
+      <div class="cta-row">
+        <a class="btn" href="#contact">Try the Concept</a>
+        <a class="btn ghost" href="#showcase">Explore the Design</a>
+      </div>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="chip c1">Electric Drive<small>Instant, quiet response</small></div>
+      <div class="chip c2">Smart Assist<small>Guidance on every road</small></div>
+      <div class="car"><div class="cabin"></div><div class="body"></div><div class="light"></div><div class="wheel a"></div><div class="wheel b"></div></div>
+      <div class="road"></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="kicker">Why WordSmith</p>
+    <h2>Engineered around the driver, not the dashboard.</h2>
+    <p class="sub">Every detail in this concept exists for one reason — to make each journey calmer, safer, and more enjoyable.</p>
+    <div class="grid">
+      <article class="card"><div class="icon">⚡</div><h3>Electric Performance</h3><p>Smooth, immediate acceleration with a near-silent cabin, so the road feels as good as it looks.</p></article>
+      <article class="card"><div class="icon">🧭</div><h3>Intelligent Navigation</h3><p>Routes that adapt to traffic, weather, and charging stops — planned before you even turn the wheel.</p></article>
+      <article class="card"><div class="icon">🛡️</div><h3>Driver Assistance</h3><p>Gentle, watchful support that helps with lane keeping, parking, and awareness in busy city streets.</p></article>
+      <article class="card"><div class="icon">🔋</div><h3>Effortless Charging</h3><p>Home or highway, the concept makes topping up simple, with clear guidance at every step.</p></article>
+      <article class="card"><div class="icon">🎛️</div><h3>A Calm Cabin</h3><p>Minimal controls, warm materials, and information only when you need it. Nothing shouting for attention.</p></article>
+      <article class="card"><div class="icon">📱</div><h3>Connected Companion</h3><p>Plan trips, check the car, and share access from your phone — your WordSmith, wherever you are.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="show" id="showcase">
+  <div class="wrap">
+    <p class="kicker">Showcase</p>
+    <h2>Designed to be looked at. Built to be driven.</h2>
+    <div class="show-grid">
+      <div class="panel big">
+        <span class="tag">CONCEPT</span>
+        <h3>Sculpted lines, a signature light, unmistakable at night.</h3>
+        <p>The exterior study pairs a low, athletic stance with a full-width light signature — form following airflow.</p>
+      </div>
+      <div class="panel small">
+        <span class="tag">INTERIOR</span>
+        <h3>Space to breathe.</h3>
+        <p>A lounge-like cabin concept with lounge seating, soft-touch surfaces, and a panoramic sense of light.</p>
+      </div>
+    </div>
+    <div class="strip" id="experience">
+      <div class="mini"><b>City Mode</b><span>Light steering and easy parking for daily streets.</span></div>
+      <div class="mini"><b>Highway Mode</b><span>Relaxed cruising with assistance watching the road.</span></div>
+      <div class="mini"><b>Night Mode</b><span>Adaptive lighting that shapes itself to the road.</span></div>
+      <div class="mini"><b>Family Mode</b><span>Room for everyone, and everything they bring.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="form-box">
+      <div>
+        <p class="kicker">Get in Touch</p>
+        <h2>Be first to experience WordSmith.</h2>
+        <p class="sub">Leave your details and tell us what excites you about smart mobility. This form is a design demo — it does not send or store anything.</p>
+      </div>
+      <form onsubmit="return false">
+        <label>Your name<input type="text" placeholder="Full name" autocomplete="name"></label>
+        <label>Email<input type="email" placeholder="you@example.com" autocomplete="email"></label>
+        <label>I'm interested in
+          <select><option>A test drive</option><option>Charging at home</option><option>Fleet &amp; business</option><option>Just exploring</option></select>
+        </label>
+        <label>Message<textarea rows="3" placeholder="Tell us about your ideal drive…"></textarea></label>
+        <button class="btn" type="submit">Request a Callback</button>
+        <p class="note">Demo form only — nothing is submitted.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span><strong style="color:#fff">WordSmith</strong> — Smart Mobility Concept</span>
+    <span>Demo concept by Riyadreacts · Sample copy for design presentation only</span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexora — Intelligent Technology · Demo Concept</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#040b1e;--bg2:#071633;--panel:#0a1f42;--cyan:#22d3ee;--blue:#2563eb;--txt:#e8f2ff;--mut:#93a9c9}
+body{font-family:'Segoe UI',Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;
+background:radial-gradient(800px 420px at 85% -5%,#2563eb44,transparent),radial-gradient(700px 500px at -10% 40%,#22d3ee22,transparent)}
+header{position:sticky;top:0;z-index:10;background:rgba(4,11,30,.88);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff14}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.22em;font-size:20px}
+.nmark{width:42px;height:42px;background:linear-gradient(140deg,var(--cyan),var(--blue));clip-path:polygon(0 100%,0 0,32% 0,68% 62%,68% 0,100% 0,100% 100%,68% 100%,32% 38%,32% 100%)}
+nav{display:flex;gap:28px;color:var(--mut);font-size:14px}nav a:hover{color:var(--cyan)}
+.btn{display:inline-block;background:linear-gradient(120deg,var(--cyan),var(--blue));color:#fff;font-weight:800;padding:14px 28px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 10px 34px #2563eb55}
+.btn.ghost{background:transparent;border:1px solid #38bdf866;box-shadow:none;color:var(--cyan)}
+.hero{padding:92px 0 84px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
+.hero-grid>*,.cta>*{min-width:0}.dash{overflow:hidden}.kpi{min-width:0}.dash-top{flex-wrap:wrap;gap:8px}
+.pill{display:inline-block;border:1px solid #22d3ee55;color:var(--cyan);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+h1{font-size:clamp(44px,6.2vw,78px);line-height:1.04;letter-spacing:-.02em;margin:24px 0}
+h1 span{background:linear-gradient(90deg,var(--cyan),#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);line-height:1.8;max-width:520px;font-size:17px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+.dash{background:linear-gradient(160deg,#0b2450,#06122e);border:1px solid #38bdf833;border-radius:24px;padding:24px;box-shadow:0 34px 90px #000a}
+.dash-top{display:flex;justify-content:space-between;align-items:center;color:var(--mut);font-size:13px;margin-bottom:20px}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#1e3a5f;margin-right:6px}.dots i:first-child{background:var(--cyan)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:#ffffff08;border:1px solid #ffffff12;border-radius:16px;padding:16px}
+.kpi small{color:var(--mut);display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.kpi b{font-size:22px;display:block;margin-top:7px}.kpi em{color:var(--cyan);font-style:normal;font-size:12px}
+.chart{height:190px;border-radius:16px;background:
+linear-gradient(180deg,transparent 24%,#ffffff10 25%,transparent 26%,transparent 49%,#ffffff10 50%,transparent 51%,transparent 74%,#ffffff10 75%,transparent 76%),
+linear-gradient(160deg,#0e2c5e,#071633);position:relative;overflow:hidden}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.bars{display:flex;align-items:end;gap:10px;height:92px;margin-top:16px}
+.bars i{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--cyan),var(--blue));opacity:.85}
+section{padding:88px 0;position:relative}
+.sec-head{max-width:700px;margin-bottom:46px}
+.eyebrow{color:var(--cyan);letter-spacing:.34em;font-size:11px;text-transform:uppercase;font-weight:800}
+h2{font-size:clamp(32px,4.6vw,54px);line-height:1.1;letter-spacing:-.02em;margin:16px 0}
+.sec-head p{color:var(--mut);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:22px}
+.card{background:linear-gradient(165deg,var(--panel),#06122e);border:1px solid #ffffff14;border-radius:22px;padding:30px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-5px);border-color:#22d3ee66}
+.ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:25px;color:var(--cyan);background:#22d3ee14;border:1px solid #22d3ee33}
+.card h3{margin:20px 0 10px;font-size:21px}.card p{color:var(--mut);line-height:1.7;font-size:15px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:22px;counter-reset:step}
+.step{border-top:2px solid #22d3ee55;padding-top:22px;position:relative}
+.step:before{counter-increment:step;content:"0" counter(step);font-size:44px;font-weight:900;color:transparent;-webkit-text-stroke:1px #22d3ee88;display:block;margin-bottom:12px}
+.step h3{margin-bottom:9px}.step p{color:var(--mut);line-height:1.7;font-size:15px}
+.cta{background:linear-gradient(130deg,#0b2a5e,#071633);border:1px solid #22d3ee33;border-radius:30px;padding:clamp(34px,6vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.cta p{color:var(--mut);line-height:1.8;margin-top:12px}
+form{display:grid;gap:14px}input,select,textarea{width:100%;padding:15px 17px;border-radius:14px;border:1px solid #ffffff22;background:#040b1e;color:var(--txt);font:inherit}
+input::placeholder,textarea::placeholder{color:#6d82a3}.note{font-size:13px;color:var(--mut)}
+footer{border-top:1px solid #ffffff12;padding:42px 0;color:var(--mut);font-size:14px;position:relative}
+.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}.demo{color:var(--cyan);font-weight:700}
+@media(max-width:860px){nav{display:none}.hero-grid,.cta{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}.kpi b{font-size:17px}section{padding:62px 0}.hero{padding:62px 0}}
+</style></head><body>
+<header><div class="wrap nav">
+<a class="logo" href="#"><span class="nmark"></span>NEXORA</a>
+<nav><a href="#platform">Platform</a><a href="#how">How It Works</a><a href="#demo">Book a Demo</a></nav>
+<a class="btn" href="#demo">Get Started</a></div></header>
+
+<div class="hero"><div class="wrap hero-grid"><div>
+<span class="pill">Nexora · Concept Platform</span>
+<h1>Intelligent<br>Technology.<br><span>Limitless<br>Possibilities.</span></h1>
+<p>Nexora brings your team's data, automation and insight into one calm workspace — so decisions take minutes, not meetings. Sample concept copy for design demonstration.</p>
+<div class="hero-cta"><a class="btn" href="#demo">Explore the Demo</a><a class="btn ghost" href="#platform">See Features</a></div>
+</div>
+<div class="dash" aria-hidden="true">
+<div class="dash-top"><span class="dots"><i></i><i></i><i></i></span><span>nexora.workspace / overview</span><span style="color:var(--cyan)">● Live concept</span></div>
+<div class="kpis">
+<div class="kpi"><small>Workflows</small><b>Automated</b><em>Sample view</em></div>
+<div class="kpi"><small>Insights</small><b>Real-time</b><em>Sample view</em></div>
+<div class="kpi"><small>Teams</small><b>Connected</b><em>Sample view</em></div></div>
+<div class="chart"><svg viewBox="0 0 520 190" preserveAspectRatio="none">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".45"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient></defs>
+<path d="M0,150 C70,140 110,95 175,105 C240,115 270,60 340,66 C410,72 450,30 520,22 L520,190 L0,190 Z" fill="url(#g)"/>
+<path d="M0,150 C70,140 110,95 175,105 C240,115 270,60 340,66 C410,72 450,30 520,22" fill="none" stroke="#22d3ee" stroke-width="3"/></svg></div>
+<div class="bars"><i style="height:38%"></i><i style="height:55%"></i><i style="height:46%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:86%"></i><i style="height:100%"></i></div>
+</div></div></div>
+
+<section id="platform"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">The Platform</p><h2>One workspace for data, automation and insight.</h2>
+<p>Feature cards in a dark, product-led layout. Descriptions are concept copy describing what a platform like this could offer.</p></div>
+<div class="grid">
+<div class="card"><div class="ic">◈</div><h3>Smart Dashboards</h3><p>Live views that surface what changed, why it matters and what to do next.</p></div>
+<div class="card"><div class="ic">⚡</div><h3>Workflow Automation</h3><p>Repetitive approvals, reports and hand-offs handled quietly in the background.</p></div>
+<div class="card"><div class="ic">◎</div><h3>AI Assistance</h3><p>Ask questions in plain language and get answers grounded in your own data.</p></div>
+<div class="card"><div class="ic">⬢</div><h3>Integrations</h3><p>Connect the tools your team already uses, without rebuilding your stack.</p></div>
+</div></div></section>
+
+<section id="how" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><p class="eyebrow">How It Works</p><h2>From scattered data to clear decisions.</h2></div>
+<div class="flow">
+<div class="step"><h3>Connect</h3><p>Link your existing tools and data sources in a guided setup.</p></div>
+<div class="step"><h3>Automate</h3><p>Turn recurring tasks into reliable, monitored workflows.</p></div>
+<div class="step"><h3>Understand</h3><p>Dashboards explain trends instead of just charting them.</p></div>
+<div class="step"><h3>Grow</h3><p>Teams act faster with one shared source of truth.</p></div>
+</div></div></section>
+
+<section style="padding-top:0" id="demo"><div class="wrap"><div class="cta"><div>
+<p class="eyebrow">Book a Demo</p><h2>See Nexora with your own workflow in mind.</h2>
+<p>Tell us about your team and what you'd like to automate. This is a demo form — nothing is sent or stored.</p></div>
+<form onsubmit="return false">
+<input placeholder="Your name" aria-label="Name">
+<input type="email" placeholder="Work email" aria-label="Email">
+<select aria-label="Team size"><option>Team size</option><option>1–10</option><option>11–50</option><option>51+</option></select>
+<textarea rows="3" placeholder="What would you like to automate?" aria-label="Message"></textarea>
+<button class="btn" type="submit">Request Demo (Demo)</button>
+<p class="note">Demo form only — submissions are disabled.</p></form>
+</div></div></section>
+
+<footer><div class="wrap foot"><span><strong>NEXORA</strong> · Intelligent Technology — concept website</span>
+<span class="demo">Demo concept by Riyadreacts — sample copy, not a live product site.</span></div></footer>
+</body></html>
